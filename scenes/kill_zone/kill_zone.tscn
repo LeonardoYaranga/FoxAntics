@@ -6,7 +6,7 @@
 
 [node name="KillZone" type="Area2D" unique_id=1605960797]
 collision_layer = 0
-collision_mask = 2
+collision_mask = 66
 script = ExtResource("1_xo0xc")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=91654472]

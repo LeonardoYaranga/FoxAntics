@@ -7,6 +7,7 @@
 [ext_resource type="PackedScene" uid="uid://chjqgu48iftrj" path="res://scenes/kill_zone/kill_zone.tscn" id="5_kr674"]
 [ext_resource type="PackedScene" uid="uid://ca3u1aek8kn7l" path="res://scenes/enemies/snail/snail.tscn" id="7_48c0a"]
 [ext_resource type="PackedScene" uid="uid://cija2ojuc2tap" path="res://scenes/trampoline/trampoline.tscn" id="7_p2h7h"]
+[ext_resource type="PackedScene" uid="uid://c87bf2nfb20mm" path="res://scenes/enemies/pig/pig.tscn" id="8_48c0a"]
 
 [node name="LevelBase" type="Node" unique_id=967511087]
 
@@ -38,3 +39,6 @@ position = Vector2(238, 632)
 
 [node name="Snail" parent="Enemies" unique_id=1815605140 instance=ExtResource("7_48c0a")]
 position = Vector2(328, 490)
+
+[node name="Pig" parent="Enemies" unique_id=2013698178 instance=ExtResource("8_48c0a")]
+position = Vector2(129, 420)

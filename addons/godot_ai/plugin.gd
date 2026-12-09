@@ -357,28 +357,34 @@ func _continue_enter_tree_after_update_barrier() -> void:
 	_dispatcher.register_lazy_handler("api", HANDLERS_DIR + "api_handler.gd", [])
 	_dispatcher.register_lazy_handler("filesystem", HANDLERS_DIR + "filesystem_handler.gd", [_connection])
 	_dispatcher.register_lazy_handler("signal", HANDLERS_DIR + "signal_handler.gd", [undo])
-	_dispatcher.register_lazy_handler("autoload", HANDLERS_DIR + "autoload_handler.gd", [])
+	_dispatcher.register_lazy_handler("autoload", HANDLERS_DIR + "autoload_handler.gd", [self])
 	_dispatcher.register_lazy_handler("input", HANDLERS_DIR + "input_handler.gd", [])
 	_dispatcher.register_lazy_handler("test", HANDLERS_DIR + "test_handler.gd", [undo, _log_buffer, _dispatcher, _connection])
 	_dispatcher.register_lazy_handler("batch", HANDLERS_DIR + "batch_handler.gd", [_dispatcher, undo])
 	_dispatcher.register_lazy_handler("ui", HANDLERS_DIR + "ui_handler.gd", [undo])
 	_dispatcher.register_lazy_handler("theme", HANDLERS_DIR + "theme_handler.gd", [undo, _connection])
+	_dispatcher.register_lazy_handler("animation_tree", HANDLERS_DIR + "animation_tree_handler.gd", [undo])
 	_dispatcher.register_lazy_handler("animation", HANDLERS_DIR + "animation_handler.gd", [undo])
 	_dispatcher.register_lazy_handler("material", HANDLERS_DIR + "material_handler.gd", [undo, _connection])
+	_dispatcher.register_lazy_handler("shader", HANDLERS_DIR + "shader_handler.gd", [])
+	_dispatcher.register_lazy_handler("visual_shader", HANDLERS_DIR + "visual_shader_handler.gd", [])
 	_dispatcher.register_lazy_handler("particle", HANDLERS_DIR + "particle_handler.gd", [undo])
 	_dispatcher.register_lazy_handler("camera", HANDLERS_DIR + "camera_handler.gd", [undo])
-	_dispatcher.register_lazy_handler("audio", HANDLERS_DIR + "audio_handler.gd", [undo])
+	_dispatcher.register_lazy_handler("audio_bus", HANDLERS_DIR + "audio_bus_handler.gd", [undo, _connection])
+	_dispatcher.register_lazy_handler("audio", HANDLERS_DIR + "audio_handler.gd", [undo, _connection])
 	_dispatcher.register_lazy_handler(
 		"physics_shape", HANDLERS_DIR + "physics_shape_handler.gd", [undo, _connection]
 	)
+	_dispatcher.register_lazy_handler("multimesh", HANDLERS_DIR + "multimesh_handler.gd", [undo, _connection])
 	_dispatcher.register_lazy_handler("environment", HANDLERS_DIR + "environment_handler.gd", [undo, _connection])
 	_dispatcher.register_lazy_handler("texture", HANDLERS_DIR + "texture_handler.gd", [undo, _connection])
 	_dispatcher.register_lazy_handler("curve", HANDLERS_DIR + "curve_handler.gd", [undo, _connection])
 	_dispatcher.register_lazy_handler("control_draw_recipe", HANDLERS_DIR + "control_draw_recipe_handler.gd", [undo])
 	_dispatcher.register_lazy_handler("tilemap", HANDLERS_DIR + "tilemap_handler.gd", [undo])
-	_dispatcher.register_lazy_handler("tileset", HANDLERS_DIR + "tileset_handler.gd", [])
+	_dispatcher.register_lazy_handler("tileset", HANDLERS_DIR + "tileset_handler.gd", [_connection])
 	_dispatcher.register_lazy_handler("gridmap", HANDLERS_DIR + "gridmap_handler.gd", [undo])
-	_dispatcher.register_lazy_handler("csg", HANDLERS_DIR + "csg_handler.gd", [undo])
+	_dispatcher.register_lazy_handler("navigation", HANDLERS_DIR + "navigation_handler.gd", [undo, _connection])
+	_dispatcher.register_lazy_handler("csg", HANDLERS_DIR + "csg_handler.gd", [undo, _connection])
 
 	_dispatcher.register_lazy("get_editor_state", "editor", &"get_editor_state")
 	_dispatcher.register_lazy("get_scene_tree", "scene", &"get_scene_tree")
@@ -388,11 +394,14 @@ func _continue_enter_tree_after_update_barrier() -> void:
 	_dispatcher.register_lazy("open_scene", "scene", &"open_scene")
 	_dispatcher.register_lazy("save_scene", "scene", &"save_scene")
 	_dispatcher.register_lazy("save_scene_as", "scene", &"save_scene_as")
+	_dispatcher.register_lazy("close_scene", "scene", &"close_scene")
 	_dispatcher.register_lazy("get_selection", "editor", &"get_selection")
 	_dispatcher.register_lazy("create_node", "node", &"create_node")
+	_dispatcher.register_lazy("instantiate_scene", "node", &"instantiate_scene")
 	_dispatcher.register_lazy("delete_node", "node", &"delete_node")
 	_dispatcher.register_lazy("reparent_node", "node", &"reparent_node")
 	_dispatcher.register_lazy("set_property", "node", &"set_property")
+	_dispatcher.register_lazy("set_editable_children", "node", &"set_editable_children")
 	_dispatcher.register_lazy("rename_node", "node", &"rename_node")
 	_dispatcher.register_lazy("duplicate_node", "node", &"duplicate_node")
 	_dispatcher.register_lazy("move_node", "node", &"move_node")
@@ -405,6 +414,7 @@ func _continue_enter_tree_after_update_barrier() -> void:
 	_dispatcher.register_lazy("get_logs", "editor", &"get_logs")
 	_dispatcher.register_lazy("clear_logs", "editor", &"clear_logs")
 	_dispatcher.register_lazy("take_screenshot", "editor", &"take_screenshot")
+	_dispatcher.register_lazy("get_viewport_overlays", "editor", &"get_viewport_overlays")
 	_dispatcher.register_lazy("get_performance_monitors", "editor", &"get_performance_monitors")
 	_dispatcher.register_lazy("reload_plugin", "editor", &"reload_plugin")
 	_dispatcher.register_lazy("quit_editor", "editor", &"quit_editor")
@@ -428,14 +438,23 @@ func _continue_enter_tree_after_update_barrier() -> void:
 	_dispatcher.register_lazy("find_symbols", "script", &"find_symbols")
 	_dispatcher.register_lazy("search_resources", "resource", &"search_resources")
 	_dispatcher.register_lazy("load_resource", "resource", &"load_resource")
+	_dispatcher.register_lazy("inspect_resource", "resource", &"inspect_resource")
 	_dispatcher.register_lazy("assign_resource", "resource", &"assign_resource")
 	_dispatcher.register_lazy("create_resource", "resource", &"create_resource")
+	_dispatcher.register_lazy("create_sprite_frames", "resource", &"create_sprite_frames")
+	_dispatcher.register_lazy("set_resource_properties", "resource", &"set_resource_properties")
+	_dispatcher.register_lazy("mesh_surface_formats", "resource", &"mesh_surface_formats")
 	_dispatcher.register_lazy("get_resource_info", "resource", &"get_resource_info")
 	_dispatcher.register_lazy("get_class_info", "api", &"get_class_info")
 	_dispatcher.register_lazy("read_file", "filesystem", &"read_file")
 	_dispatcher.register_lazy("write_file", "filesystem", &"write_file")
+	_dispatcher.register_lazy("import_get", "filesystem", &"import_get")
+	_dispatcher.register_lazy("import_set", "filesystem", &"import_set")
 	_dispatcher.register_lazy("reimport", "filesystem", &"reimport")
 	_dispatcher.register_lazy("scan_filesystem", "filesystem", &"scan_filesystem")
+	_dispatcher.register_lazy("move_file", "filesystem", &"move_file")
+	_dispatcher.register_lazy("rename_file", "filesystem", &"rename_file")
+	_dispatcher.register_lazy("remove_file", "filesystem", &"remove_file")
 	_dispatcher.register_lazy("list_signals", "signal", &"list_signals")
 	_dispatcher.register_lazy("connect_signal", "signal", &"connect_signal")
 	_dispatcher.register_lazy("disconnect_signal", "signal", &"disconnect_signal")
@@ -453,17 +472,40 @@ func _continue_enter_tree_after_update_barrier() -> void:
 	_dispatcher.register_lazy("batch_execute", "batch", &"batch_execute")
 	_dispatcher.register_lazy("set_anchor_preset", "ui", &"set_anchor_preset")
 	_dispatcher.register_lazy("set_text", "ui", &"set_text")
+	_dispatcher.register_lazy("set_richtext", "ui", &"set_richtext")
 	_dispatcher.register_lazy("build_layout", "ui", &"build_layout")
 	_dispatcher.register_lazy("create_theme", "theme", &"create_theme")
 	_dispatcher.register_lazy("theme_set_color", "theme", &"set_color")
 	_dispatcher.register_lazy("theme_set_constant", "theme", &"set_constant")
 	_dispatcher.register_lazy("theme_set_font_size", "theme", &"set_font_size")
 	_dispatcher.register_lazy("theme_set_stylebox_flat", "theme", &"set_stylebox_flat")
+	_dispatcher.register_lazy("theme_set_stylebox_texture", "theme", &"set_stylebox_texture")
+	_dispatcher.register_lazy("theme_set_font", "theme", &"set_font")
+	_dispatcher.register_lazy("theme_set_icon", "theme", &"set_icon")
+	_dispatcher.register_lazy("theme_stylebox_override", "theme", &"stylebox_override")
 	_dispatcher.register_lazy("apply_theme", "theme", &"apply_theme")
 	_dispatcher.register_lazy("animation_player_create", "animation", &"create_player")
+	_dispatcher.register_lazy("animation_tree_point_add", "animation_tree", &"tree_point_add")
+	_dispatcher.register_lazy("animation_tree_point_remove", "animation_tree", &"tree_point_remove")
+	_dispatcher.register_lazy("animation_tree_point_set", "animation_tree", &"tree_point_set")
+	_dispatcher.register_lazy("animation_tree_create", "animation_tree", &"tree_create")
+	_dispatcher.register_lazy("animation_tree_get", "animation_tree", &"tree_get")
+	_dispatcher.register_lazy("animation_tree_node_add", "animation_tree", &"tree_node_add")
+	_dispatcher.register_lazy("animation_tree_node_remove", "animation_tree", &"tree_node_remove")
+	_dispatcher.register_lazy("animation_tree_node_set", "animation_tree", &"tree_node_set")
+	_dispatcher.register_lazy("animation_tree_connect", "animation_tree", &"tree_connect")
+	_dispatcher.register_lazy("animation_tree_disconnect", "animation_tree", &"tree_disconnect")
+	_dispatcher.register_lazy("animation_tree_transition_add", "animation_tree", &"tree_transition_add")
+	_dispatcher.register_lazy("animation_tree_transition_remove", "animation_tree", &"tree_transition_remove")
+	_dispatcher.register_lazy("animation_tree_transition_set", "animation_tree", &"tree_transition_set")
+	_dispatcher.register_lazy("animation_library_add", "animation", &"library_add")
+	_dispatcher.register_lazy("animation_library_remove", "animation", &"library_remove")
+	_dispatcher.register_lazy("animation_library_list", "animation", &"library_list")
 	_dispatcher.register_lazy("animation_create", "animation", &"create_animation")
 	_dispatcher.register_lazy("animation_add_property_track", "animation", &"add_property_track")
+	_dispatcher.register_lazy("animation_add_bezier_track", "animation", &"add_bezier_track")
 	_dispatcher.register_lazy("animation_add_method_track", "animation", &"add_method_track")
+	_dispatcher.register_lazy("animation_add_audio_track", "animation", &"add_audio_track")
 	_dispatcher.register_lazy("animation_set_autoplay", "animation", &"set_autoplay")
 	_dispatcher.register_lazy("animation_play", "animation", &"play")
 	_dispatcher.register_lazy("animation_stop", "animation", &"stop")
@@ -477,13 +519,22 @@ func _continue_enter_tree_after_update_barrier() -> void:
 	_dispatcher.register_lazy("animation_preset_shake", "animation", &"preset_shake")
 	_dispatcher.register_lazy("animation_preset_pulse", "animation", &"preset_pulse")
 	_dispatcher.register_lazy("material_create", "material", &"create_material")
+	_dispatcher.register_lazy("visual_shader_create_graph", "visual_shader", &"create_graph")
+	_dispatcher.register_lazy("visual_shader_get", "visual_shader", &"get_graph")
+	_dispatcher.register_lazy("visual_shader_node_catalog", "visual_shader", &"node_catalog")
+	_dispatcher.register_lazy("visual_shader_edit", "visual_shader", &"edit_graph")
 	_dispatcher.register_lazy("material_set_param", "material", &"set_param")
 	_dispatcher.register_lazy("material_set_shader_param", "material", &"set_shader_param")
 	_dispatcher.register_lazy("material_get", "material", &"get_material")
+	_dispatcher.register_lazy("material_inspect_surfaces", "material", &"inspect_surfaces")
 	_dispatcher.register_lazy("material_list", "material", &"list_materials")
 	_dispatcher.register_lazy("material_assign", "material", &"assign_material")
 	_dispatcher.register_lazy("material_apply_to_node", "material", &"apply_to_node")
 	_dispatcher.register_lazy("material_apply_preset", "material", &"apply_preset")
+	_dispatcher.register_lazy("shader_create", "shader", &"create_shader")
+	_dispatcher.register_lazy("shader_get", "shader", &"get_shader")
+	_dispatcher.register_lazy("shader_validate", "shader", &"validate_shader")
+	_dispatcher.register_lazy("shader_patch", "shader", &"patch_shader")
 	_dispatcher.register_lazy("particle_create", "particle", &"create_particle")
 	_dispatcher.register_lazy("particle_set_main", "particle", &"set_main")
 	_dispatcher.register_lazy("particle_set_process", "particle", &"set_process")
@@ -498,6 +549,7 @@ func _continue_enter_tree_after_update_barrier() -> void:
 	_dispatcher.register_lazy("camera_follow_2d", "camera", &"follow_2d")
 	_dispatcher.register_lazy("camera_get", "camera", &"get_camera")
 	_dispatcher.register_lazy("camera_list", "camera", &"list_cameras")
+	_dispatcher.register_lazy("camera_check_framing", "camera", &"check_framing")
 	_dispatcher.register_lazy("camera_apply_preset", "camera", &"apply_preset")
 	_dispatcher.register_lazy("audio_player_create", "audio", &"create_player")
 	_dispatcher.register_lazy("audio_player_set_stream", "audio", &"set_stream")
@@ -505,8 +557,21 @@ func _continue_enter_tree_after_update_barrier() -> void:
 	_dispatcher.register_lazy("audio_play", "audio", &"play")
 	_dispatcher.register_lazy("audio_stop", "audio", &"stop")
 	_dispatcher.register_lazy("audio_list", "audio", &"list_streams")
+	_dispatcher.register_lazy("audio_interactive_create", "audio", &"interactive_create")
+	_dispatcher.register_lazy("audio_interactive_get", "audio", &"interactive_get")
+	_dispatcher.register_lazy("audio_interactive_switch", "audio", &"interactive_switch")
+	_dispatcher.register_lazy("audio_bus_list", "audio_bus", &"bus_list")
+	_dispatcher.register_lazy("audio_bus_add", "audio_bus", &"bus_add")
+	_dispatcher.register_lazy("audio_bus_remove", "audio_bus", &"bus_remove")
+	_dispatcher.register_lazy("audio_bus_set", "audio_bus", &"bus_set")
+	_dispatcher.register_lazy("audio_bus_effect_add", "audio_bus", &"bus_effect_add")
+	_dispatcher.register_lazy("audio_bus_effect_set", "audio_bus", &"bus_effect_set")
+	_dispatcher.register_lazy("audio_bus_effect_remove", "audio_bus", &"bus_effect_remove")
+	_dispatcher.register_lazy("audio_bus_layout_save", "audio_bus", &"bus_layout_save")
+
 	_dispatcher.register_lazy("physics_shape_autofit", "physics_shape", &"autofit")
 	_dispatcher.register_lazy("physics_shape_generate", "physics_shape", &"generate")
+	_dispatcher.register_lazy("multimesh_set_instances", "multimesh", &"set_instances")
 	_dispatcher.register_lazy("environment_create", "environment", &"create_environment")
 	_dispatcher.register_lazy("gradient_texture_create", "texture", &"create_gradient_texture")
 	_dispatcher.register_lazy("noise_texture_create", "texture", &"create_noise_texture")
@@ -516,6 +581,7 @@ func _continue_enter_tree_after_update_barrier() -> void:
 	_dispatcher.register_lazy("tilemap_set_cells_rect", "tilemap", &"set_cells_rect")
 	_dispatcher.register_lazy("tilemap_clear", "tilemap", &"clear_layer")
 	_dispatcher.register_lazy("tilemap_get_cells", "tilemap", &"get_used_cells")
+	_dispatcher.register_lazy("tileset_create_atlas", "tileset", &"create_atlas")
 	_dispatcher.register_lazy("tileset_get_atlas_tiles", "tileset", &"get_atlas_tiles")
 	_dispatcher.register_lazy("tileset_get_atlas_image", "tileset", &"get_atlas_image")
 	_dispatcher.register_lazy("gridmap_set_item", "gridmap", &"set_item")
@@ -523,11 +589,15 @@ func _continue_enter_tree_after_update_barrier() -> void:
 	_dispatcher.register_lazy("gridmap_clear", "gridmap", &"clear_layer")
 	_dispatcher.register_lazy("gridmap_get_used_cells", "gridmap", &"get_used_cells")
 	_dispatcher.register_lazy("gridmap_list_library_items", "gridmap", &"list_library_items")
+	_dispatcher.register_lazy("navigation_bake", "navigation", &"bake")
+	_dispatcher.register_lazy("navigation_path_get", "navigation", &"path_get")
 	_dispatcher.register_lazy("csg_create", "csg", &"create")
 	_dispatcher.register_lazy("csg_set_operation", "csg", &"set_operation")
+	_dispatcher.register_lazy("csg_bake_mesh", "csg", &"bake_mesh")
 
 	_connection.dispatcher = _dispatcher
 	add_child(_connection)
+	_connection.start_scan_tracking()
 	_startup_trace_phase("handlers_registered")
 
 	# Custom tool registry
@@ -545,6 +615,7 @@ func _continue_enter_tree_after_update_barrier() -> void:
 	_dock.name = "Godot AI"
 	_dock.update_requested.connect(_on_dock_update_requested)
 	_dock.client_action_requested.connect(_on_dock_client_action_requested)
+	_dock.client_action_cancel_requested.connect(_on_dock_client_action_cancel_requested)
 	_dock.client_status_refresh_requested.connect(_on_dock_client_status_refresh_requested)
 	_dock.status_snapshot_requested.connect(_on_dock_status_snapshot_requested)
 	_dock.live_server_probe_requested.connect(_on_dock_live_server_probe_requested)
@@ -569,18 +640,24 @@ func _continue_enter_tree_after_update_barrier() -> void:
 ## client migration worker exists. An old bridge keeps its own ports.
 func _activate_startup_endpoints() -> void:
 	if str(_post_update_outcome.get("outcome", "")) == "success":
+		var prepare_started := _startup_trace_call_begin("prepare_upgrade_endpoints")
 		var prepared := ClientConfigurator.prepare_major_upgrade_endpoints(
 			str(_post_update_outcome.get("from_version", "")),
 			str(_post_update_outcome.get("to_version", "")),
 		)
+		_startup_trace_call_end("prepare_upgrade_endpoints", prepare_started)
 		if not bool(prepared.get("ok", false)):
 			_present_endpoint_setup_failure(str(prepared.get("error", "Endpoint selection failed.")))
 			return
+	var override_started := _startup_trace_call_begin("endpoint_override")
 	var override := ClientConfigurator.v4_endpoint_ports_status()
+	_startup_trace_call_end("endpoint_override", override_started)
 	if not bool(override.get("ok", false)):
 		_present_endpoint_setup_failure(str(override.get("error", "Invalid endpoint override.")))
 		return
+	var policy_started := _startup_trace_call_begin("endpoint_policy")
 	var resolved_policy := ClientConfigurator.capture_endpoint_policy()
+	_startup_trace_call_end("endpoint_policy", policy_started)
 	var http_port := int(resolved_policy.http_port)
 	var configured_ws := int(resolved_policy.ws_port)
 	if (
@@ -590,7 +667,9 @@ func _activate_startup_endpoints() -> void:
 	):
 		_present_endpoint_setup_failure("Choose distinct HTTP and WebSocket ports between %d and %d in Godot AI settings." % [ClientConfigurator.MIN_PORT, ClientConfigurator.MAX_PORT])
 		return
+	var ws_started := _startup_trace_call_begin("resolve_ws_port")
 	var resolved_ws := _resolve_ws_port(configured_ws)
+	_startup_trace_call_end("resolve_ws_port", ws_started)
 	if (
 		resolved_ws < ClientConfigurator.MIN_PORT or resolved_ws > ClientConfigurator.MAX_PORT
 		or resolved_ws == http_port
@@ -599,7 +678,9 @@ func _activate_startup_endpoints() -> void:
 		_present_endpoint_setup_failure("The configured WebSocket port is unavailable. Choose another endpoint pair in Godot AI settings, then retry.")
 		return
 	resolved_policy["ws_port"] = resolved_ws
+	var capability_started := _startup_trace_call_begin("capability_path")
 	resolved_policy["capability_path"] = TransportCapability.path_for_http_port(http_port)
+	_startup_trace_call_end("capability_path", capability_started)
 	_set_endpoint_policy(resolved_policy)
 	if _connection != null:
 		_connection.ws_port = resolved_ws
@@ -608,9 +689,16 @@ func _activate_startup_endpoints() -> void:
 		if _dock != null:
 			_dock.present_update_state({"post_update_action": "", "status_text": "", "label_text": "", "banner_visible": false})
 	## #691: publish every environment/setting value before the first worker.
+	var warm_started := _startup_trace_call_begin("warm_env_snapshot")
 	ClientConfigurator.warm_env_snapshot(_endpoint_policy)
-	_lifecycle.configure(_capture_lifecycle_plan())
+	_startup_trace_call_end("warm_env_snapshot", warm_started)
+	var plan := _capture_lifecycle_plan()
+	var configure_started := _startup_trace_call_begin("lifecycle_configure")
+	_lifecycle.configure(plan)
+	_startup_trace_call_end("lifecycle_configure", configure_started)
+	var release_started := _startup_trace_call_begin("startup_release")
 	_begin_startup_release()
+	_startup_trace_call_end("startup_release", release_started)
 
 
 func _present_endpoint_setup_failure(error: String) -> void:
@@ -638,6 +726,14 @@ func _on_dock_client_action_requested(client_id: String, action: String) -> void
 	if _client_jobs == null:
 		return
 	if not _client_jobs.request_action(client_id, action) and _dock != null:
+		_dock.present_client_work_snapshot(_client_jobs.snapshot())
+
+
+func _on_dock_client_action_cancel_requested(client_id: String) -> void:
+	if _client_jobs == null:
+		return
+	_client_jobs.cancel_pending_action(client_id)
+	if _dock != null:
 		_dock.present_client_work_snapshot(_client_jobs.snapshot())
 
 
@@ -808,6 +904,8 @@ func _on_dock_plugin_reload_requested(reason: String) -> void:
 
 
 func _on_dock_settings_apply_requested(changes: Dictionary, reload: bool) -> void:
+	if changes.get("auto_reconfigure_clients") == false and _client_jobs != null:
+		_client_jobs.set_repair_allowed(false)
 	var applied := ClientConfigurator.apply_endpoint_settings(changes.duplicate(true))
 	if not bool(applied.get("ok", false)):
 		push_error("MCP | refused settings change: %s" % str(applied.get("error", "invalid settings")))
@@ -862,6 +960,7 @@ func _begin_startup_release() -> void:
 			"replace_owned_mismatches",
 			_post_update_outcome.get("manual_migration", false),
 		)),
+		preload("res://addons/godot_ai/utils/uv_resolution_policy.gd").previous_policy(_post_update_outcome),
 	)
 	if not bool(started.get("ok", false)):
 		_present_post_update_barrier_failure(str(started.get("error", "Client migration could not start.")))
@@ -1155,6 +1254,13 @@ func _exit_tree() -> void:
 
 
 func _process(_delta: float) -> void:
+	if _client_jobs != null:
+		var settings := EditorInterface.get_editor_settings()
+		_client_jobs.set_repair_allowed(
+			_normal_start_released and _connection != null and _connection.is_connected
+			and settings != null and settings.has_setting(ClientConfigurator.SETTING_AUTO_REPAIR)
+			and bool(settings.get_setting(ClientConfigurator.SETTING_AUTO_REPAIR))
+		)
 	if _vision_routing != null:
 		_vision_routing.poll_completed()
 
@@ -1287,6 +1393,31 @@ func _startup_trace_phase(name: String) -> void:
 	_startup_trace_last_ms = now
 
 
+## Call timings leave the coarse phase clock unchanged. A begin without an end
+## identifies an unfinished synchronous call, not its underlying cause.
+func _startup_trace_call_begin(name: String) -> int:
+	if not _startup_trace_enabled:
+		return 0
+	var now := Time.get_ticks_msec()
+	print("MCP startup trace | call=%s begin total_ms=%d" % [name, now - _startup_trace_start_ms])
+	return now
+
+
+func _startup_trace_call_end(name: String, started_ms: int) -> void:
+	if not _startup_trace_enabled:
+		return
+	var now := Time.get_ticks_msec()
+	print(
+		"MCP startup trace | call=%s end elapsed_ms=%d total_ms=%d"
+		% [name, now - started_ms, now - _startup_trace_start_ms]
+	)
+
+
+func _startup_trace_lookup(record: Dictionary) -> void:
+	if _startup_trace_enabled:
+		print("MCP startup trace | lookup=%s" % JSON.stringify(record))
+
+
 func _startup_trace_finish(path: String) -> void:
 	if not _startup_trace_enabled:
 		return
@@ -1316,19 +1447,31 @@ func _capture_lifecycle_plan() -> Dictionary:
 	var policy := _endpoint_policy.duplicate(true)
 	var http_port := int(policy.get("http_port", ClientConfigurator.DEFAULT_HTTP_PORT))
 	var worktree_src := ""
+	var worktree_started := _startup_trace_call_begin("worktree_source")
 	if ClientConfigurator.is_dev_checkout():
 		worktree_src = ClientConfigurator.find_worktree_src_dir(
 			ProjectSettings.globalize_path("res://")
 		)
+	_startup_trace_call_end("worktree_source", worktree_started)
+	var expected_version := ClientConfigurator.get_plugin_version()
+	var command_started := _startup_trace_call_begin("server_command")
+	var lookup_trace := _startup_trace_lookup if _startup_trace_enabled else Callable()
+	var server_command := ClientConfigurator.get_server_command(lookup_trace)
+	_startup_trace_call_end("server_command", command_started)
+	var pid_file := ProjectSettings.globalize_path(PortResolver.SERVER_PID_FILE)
+	var startup_report := ProjectSettings.globalize_path(PortResolver.SERVER_STARTUP_REPORT)
+	var reservation_started := _startup_trace_call_begin("http_port_reservation")
+	var http_port_reserved := WindowsPortReservation.is_port_excluded(http_port)
+	_startup_trace_call_end("http_port_reservation", reservation_started)
 	return {
 		"http_port": http_port,
 		"capability_path": str(policy.get("capability_path", "")),
 		"ws_port": int(policy.get("ws_port", ClientConfigurator.DEFAULT_WS_PORT)),
-		"expected_version": ClientConfigurator.get_plugin_version(),
-		"server_command": ClientConfigurator.get_server_command(),
-		"pid_file": ProjectSettings.globalize_path(PortResolver.SERVER_PID_FILE),
-		"startup_report": ProjectSettings.globalize_path(PortResolver.SERVER_STARTUP_REPORT),
-		"http_port_reserved": WindowsPortReservation.is_port_excluded(http_port),
+		"expected_version": expected_version,
+		"server_command": server_command,
+		"pid_file": pid_file,
+		"startup_report": startup_report,
+		"http_port_reserved": http_port_reserved,
 		"excluded_domains": str(policy.get("excluded_domains", "")),
 		"allow_hosts": str(policy.get("allow_hosts", "")),
 		"keep_alive": bool(policy.get("keep_alive", false)),
@@ -1744,7 +1887,16 @@ func restart_or_start_managed_server() -> bool:
 		_lifecycle.force_restart_server()
 		return true
 	var port := ClientConfigurator.http_port()
-	if PortResolver.is_port_in_use(port):
+	var occupied: bool
+	if OS.get_name() == "Windows":
+		var occupancy := PortResolver.windows_port_occupancy(port)
+		if occupancy == PortResolver.PortOccupancy.UNKNOWN:
+			_lifecycle.start_server()
+			return true
+		occupied = occupancy == PortResolver.PortOccupancy.OCCUPIED
+	else:
+		occupied = PortResolver.is_port_in_use(port)
+	if occupied:
 		push_warning(
 			"MCP | refusing to restart the unowned server on port %d; stop it from its launcher"
 			% port
@@ -1799,6 +1951,8 @@ func _on_custom_tools_changed() -> void:
 ## _connected is false (connection.gd::_send_json), so without this
 ## replay those tools only surface on the next registry mutation.
 func _on_connection_state_changed(is_open: bool) -> void:
+	if not is_open and _client_jobs != null:
+		_client_jobs.set_repair_allowed(false)
 	if is_open:
 		_lifecycle.transport_authenticated(_connection.server_version)
 		if _custom_tool_registry != null:
