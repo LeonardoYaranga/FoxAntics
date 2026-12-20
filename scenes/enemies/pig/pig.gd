@@ -60,6 +60,7 @@ func detect_player() -> void:
 
 
 func change_state(new_state: PigState) -> void:
+	if _hit: return
 	_state = new_state
 	match _state:
 		PigState.WALK:

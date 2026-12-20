@@ -1,5 +1,5 @@
 78098b89c88a74ebe8c20117b8754620
-::res://::1796826711
+::res://::1797781016
 CHALLENGES.md::TextFile::-1::1786476172::0::1::::<><><>0<>0<><>::
 icon.svg::CompressedTexture2D::5004892831581340111::1779228806::1786468684::1::::<><><>0<>0<>c11c1d3b3f09601be33adc4ef8b180d3<>res://.godot/imported/icon.svg-218a8f2b3041327d8a5756f3a245f83b.ctex::
 LEARNED.md::TextFile::-1::1789776688::0::1::::<><><>0<>0<><>::
@@ -308,31 +308,37 @@ TerrainPipes.png::CompressedTexture2D::5471305757621492917::1786501797::17865038
 TileMapGeneral.png::CompressedTexture2D::2972793131878170609::1786500856::1786503847::1::::<><><>0<>0<>8d2a2069d95738f3064846fa73617fc3<>res://.godot/imported/TileMapGeneral.png-1bc756aaaa16376ddbff8724a48e95b2.ctex::
 TilesetPaintPaintPropertiesPhisics.png::CompressedTexture2D::8545710974020761495::1786579715::1786661105::1::::<><><>0<>0<>accb98bbf1952e56d5a5bb367c451208<>res://.godot/imported/TilesetPaintPaintPropertiesPhisics.png-7796893cd5e90bfc8bed939103e1faee.ctex::
 ViewOfTheMapLimitedByCameraLimits.png::CompressedTexture2D::5081516927790302638::1786649474::1786661105::1::::<><><>0<>0<>e6f21a8f95f03626cff98e80f9517aa1<>res://.godot/imported/ViewOfTheMapLimitedByCameraLimits.png-74b231ba098850cd1bae518d2d2c3ae3.ctex::
-::res://resources/::1789775981
-forest_tiles.tres::TileSet::2232066425225408040::1789772411::0::1::::<><><>0<>0<><>::uid://cv76nvjgn7eth::::res://assets/tiles/pixel_platformer.png
-snail_sprites.tres::SpriteFrames::3957265387491914548::1789775981::0::1::::<><><>0<>0<><>::uid://crdee775b6db6::::res://assets/images/enemies/Snail/Hit (38x24).png<>uid://bt4ytkcn761d5::::res://assets/images/enemies/Snail/Walk (38x24).png
+::res://resources/::1797715589
+forest_tiles.tres::TileSet::2232066425225408040::1797715589::0::1::::<><><>0<>0<><>::uid://cv76nvjgn7eth::::res://assets/tiles/pixel_platformer.png
+snail_sprites.tres::SpriteFrames::3957265387491914548::1797715589::0::1::::<><><>0<>0<><>::uid://crdee775b6db6::::res://assets/images/enemies/Snail/Hit (38x24).png<>uid://bt4ytkcn761d5::::res://assets/images/enemies/Snail/Walk (38x24).png
 ::res://scenes/::1789587170
-::res://scenes/enemies/::1789775096
-::res://scenes/enemies/enemy_base/::1789776377
-enemy_base.gd::GDScript::6861827636500119889::1789776377::0::1::::EnemyBase<>CharacterBody2D<><>0<>0<><>::
-enemy_base.tscn::PackedScene::8043139542210349537::1789775821::0::1::::<><><>0<>0<><>::uid://c406kfibr88px::::res://scenes/enemies/enemy_base/enemy_base.gd<>uid://bgfa8akiydor::::res://scenes/stomp_box/stomp_box.tscn
-::res://scenes/enemies/snail/::1789776414
+::res://scenes/enemies/::1797715585
+::res://scenes/enemies/chicken/::1797717956
+chicken.gd::GDScript::148680650499002783::1797717980::0::1::::Chicken<>EnemyBase<><>0<>0<><>::
+chicken.tscn::PackedScene::231012503960292594::1797717956::0::1::::<><><>0<>0<><>::uid://dmuflld3y4gqb::::res://scenes/enemies/enemy_base/enemy_base.tscn<>uid://c2w2jo5yvsah3::::res://assets/images/enemies/Bird/Hit (40x48).png<>uid://cea0pmvm0hvr::::res://scenes/enemies/chicken/chicken.gd<>uid://b0sogf1sdh0sy::::res://assets/images/enemies/Bird/Fall (40x48).png<>uid://bs21uw1keygks::::res://assets/images/enemies/Bird/Ground (40x48).png
+::res://scenes/enemies/enemy_base/::1796835310
+enemy_base.gd::GDScript::6861827636500119889::1796835310::0::1::::EnemyBase<>CharacterBody2D<><>0<>0<><>::
+enemy_base.tscn::PackedScene::8043139542210349537::1796833681::0::1::::<><><>0<>0<><>::uid://c406kfibr88px::::res://scenes/enemies/enemy_base/enemy_base.gd<>uid://bgfa8akiydor::::res://scenes/stomp_box/stomp_box.tscn
+::res://scenes/enemies/pig/::1796835659
+pig.gd::GDScript::1893940952976157847::1796835644::0::1::::<>EnemyBase<><>0<>0<><>::
+pig.tscn::PackedScene::7155204379975989840::1796835659::0::1::::<><><>0<>0<><>::uid://dmuflld3y4gqb::::res://scenes/enemies/enemy_base/enemy_base.tscn<>uid://d26nv6ssm2gx2::::res://assets/images/enemies/Pig/Hit 1 (36x30).png<>uid://18o6v8ws1gap::::res://scenes/enemies/pig/pig.gd<>uid://7o3emab4tunj::::res://assets/images/enemies/Pig/Run (36x30).png<>uid://b00qcweir10od::::res://assets/images/enemies/Pig/Walk (36x30).png<>uid://5c6c3ywrnhup::::res://assets/images/enemies/Pig/Idle (36x30).png
+::res://scenes/enemies/snail/::1796827632
 snail.gd::GDScript::3845617747913010191::1789776399::0::1::::<>EnemyBase<><>0<>0<><>::
-snail.tscn::PackedScene::4831904721674812575::1789776414::0::1::::<><><>0<>0<><>::uid://dmuflld3y4gqb::::res://scenes/enemies/enemy_base/enemy_base.tscn<>uid://bu1306nt4hiyx::::res://scenes/enemies/snail/snail.gd<>uid://bwm6t2xeibc0s::::res://resources/snail_sprites.tres
+snail.tscn::PackedScene::4831904721674812575::1796827632::0::1::::<><><>0<>0<><>::uid://dmuflld3y4gqb::::res://scenes/enemies/enemy_base/enemy_base.tscn<>uid://bu1306nt4hiyx::::res://scenes/enemies/snail/snail.gd<>uid://bwm6t2xeibc0s::::res://resources/snail_sprites.tres
 ::res://scenes/game_hud/::1786468616
 game_hud.gd::GDScript::2854750652173425583::1779229278::0::1::::<>Control<><>0<>0<><>::
 game_hud.tscn::PackedScene::5146146563888407521::1780243110::0::1::::<><><>0<>0<><>::uid://bgw4ldbjl4r40::::res://scenes/game_hud/game_hud.gd
-::res://scenes/kill_zone/::1786648555
-kill_zone.gd::GDScript::7339291878042146162::1786648555::0::1::::<>Area2D<><>0<>0<><>::
-kill_zone.tscn::PackedScene::5283725956063269279::1786648555::0::1::::<><><>0<>0<><>::uid://dcthchcxsivc1::::res://scenes/kill_zone/kill_zone.gd
-::res://scenes/level_base/::1789776229
-level_base.tscn::PackedScene::171515304482010273::1789776229::0::1::::<><><>0<>0<><>::uid://cfk3jubr8nsjp::::res://scenes/game_hud/game_hud.tscn<>uid://c4d1wfviklhvq::::res://assets/backgrounds/free-cartoon-forest-game-backgrounds/PNG/Cartoon_Forest_BG_04/Cartoon_Forest_BG_04.png<>uid://62h2p7jg2bci::::res://resources/forest_tiles.tres<>uid://dfw1l1lyui3h6::::res://scenes/player/player.tscn<>uid://chjqgu48iftrj::::res://scenes/kill_zone/kill_zone.tscn<>uid://ca3u1aek8kn7l::::res://scenes/enemies/snail/snail.tscn<>uid://cija2ojuc2tap::::res://scenes/trampoline/trampoline.tscn
+::res://scenes/kill_zone/::1796830478
+kill_zone.gd::GDScript::7339291878042146162::1796830411::0::1::::<>Area2D<><>0<>0<><>::
+kill_zone.tscn::PackedScene::5283725956063269279::1796830478::0::1::::<><><>0<>0<><>::uid://dcthchcxsivc1::::res://scenes/kill_zone/kill_zone.gd
+::res://scenes/level_base/::1797716387
+level_base.tscn::PackedScene::171515304482010273::1797716387::0::1::::<><><>0<>0<><>::uid://cfk3jubr8nsjp::::res://scenes/game_hud/game_hud.tscn<>uid://c4d1wfviklhvq::::res://assets/backgrounds/free-cartoon-forest-game-backgrounds/PNG/Cartoon_Forest_BG_04/Cartoon_Forest_BG_04.png<>uid://62h2p7jg2bci::::res://resources/forest_tiles.tres<>uid://dfw1l1lyui3h6::::res://scenes/player/player.tscn<>uid://chjqgu48iftrj::::res://scenes/kill_zone/kill_zone.tscn<>uid://ca3u1aek8kn7l::::res://scenes/enemies/snail/snail.tscn<>uid://cija2ojuc2tap::::res://scenes/trampoline/trampoline.tscn<>uid://c87bf2nfb20mm::::res://scenes/enemies/pig/pig.tscn<>uid://dj50h78ykm0a::::res://scenes/enemies/chicken/chicken.tscn
 ::res://scenes/main/::1786468616
 main.gd::GDScript::2482671605041324240::1779229178::0::1::::<>Control<><>0<>0<><>::
 main.tscn::PackedScene::1609758229276116496::1779280858::0::1::::<><><>0<>0<><>::uid://bbmvid3obdmm7::::res://scenes/main/main.gd<>uid://dneel5ip6l2i4::::res://assets/font/TitanOne-Regular.ttf
-::res://scenes/player/::1789773736
-player.gd::GDScript::6108571232198520713::1789773690::0::1::::Player<>CharacterBody2D<><>0<>0<><>::
-player.tscn::PackedScene::7557222249121138365::1789773736::0::1::::<><><>0<>0<><>::uid://kduxgf7wgu6q::::res://assets/player/player.png<>uid://ctbbjmy60idy4::::res://scenes/player/player.gd<>uid://dg3emq0xnbq2w::::res://scenes/player_cam/player_cam.tscn<>uid://dgsctfc45r16f::::res://assets/sounds/jump.wav<>uid://b42xdf6b6082m::::res://assets/sounds/land.wav<>uid://v4nymmgxy8qp::::res://assets/sounds/damage.wav
+::res://scenes/player/::1796832377
+player.gd::GDScript::6108571232198520713::1796835595::0::1::::Player<>CharacterBody2D<><>0<>0<><>::
+player.tscn::PackedScene::7557222249121138365::1796832377::0::1::::<><><>0<>0<><>::uid://kduxgf7wgu6q::::res://assets/player/player.png<>uid://ctbbjmy60idy4::::res://scenes/player/player.gd<>uid://dg3emq0xnbq2w::::res://scenes/player_cam/player_cam.tscn<>uid://dgsctfc45r16f::::res://assets/sounds/jump.wav<>uid://b42xdf6b6082m::::res://assets/sounds/land.wav<>uid://v4nymmgxy8qp::::res://assets/sounds/damage.wav
 ::res://scenes/player_cam/::1786649911
 player_cam.tscn::PackedScene::7638462867575254372::1786649911::0::1::::<><><>0<>0<><>::
 ::res://scenes/stomp_box/::1789671367
